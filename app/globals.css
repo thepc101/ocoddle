@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #07070d;
+  color: #e7e7f0;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* App ambient background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 50% at 15% 0%, rgba(124, 58, 237, 0.18), transparent 60%),
+    radial-gradient(50% 50% at 100% 10%, rgba(236, 72, 153, 0.14), transparent 60%),
+    radial-gradient(60% 60% at 50% 100%, rgba(34, 211, 238, 0.1), transparent 60%);
+}
+
+/* Monospace editor surfaces */
+.mono {
+  font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(167, 139, 250, 0.5); }
+  100% { box-shadow: 0 0 0 18px rgba(167, 139, 250, 0); }
+}
+.pulse-ring { animation: pulse-ring 1.6s ease-out infinite; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 0.5s ease both; }
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop { animation: pop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* Custom scrollbars for editor panes */
+.thin-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: #2a2a3a; border-radius: 8px; }
+
+/* Holographic avatar border */
+@keyframes holo-spin { to { transform: rotate(360deg); } }
+.holo-ring { position: relative; }
+.holo-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #a78bfa, #38bdf8, #34d399, #fbbf24, #fb7185, #a78bfa);
+  animation: holo-spin 3s linear infinite;
+  z-index: -1;
+}
